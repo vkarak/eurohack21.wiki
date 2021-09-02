@@ -1,0 +1,231 @@
+# Programming Environment for EuroHack20
+
+To get your account, please contact Vasileios Karakasis either through e-mail or
+on Slack.
+
+## Accessing CSCS systems - the front end node Ela
+If you already have an account on Piz Daint, you can use this throughout the
+hackathon week.
+
+If you do not have an account, you will be given a temporary account with a
+username of the form `hckXX` (for some number `XX`) and a password. The account
+is valid until MM/DD, 2021.
+
+In order to gain access to CSCS systems you need to first access our front-end
+machine Ela which is accessible as `ela.cscs.ch`. Access Ela by means of ssh as
+follows:
+
+```
+ssh -Y hckXX@ela.cscs.ch
+```
+
+## Accessing CSCS systems - Piz Daint
+The machine that we will use is called Piz Daint. Piz Daint consists of the
+main supercomputer and a set of front-end nodes which you would typically
+access for compilation, batch job submission, file transfers and use of
+performance tools. The front end nodes are accessible as daint.cscs.ch and you
+can access these as:
+
+```
+ssh -Y daint
+```
+
+## Default Environment on Daint
+
+Having logged in to Daint, you will have a default basic environment and
+directories in two file systems which you can access as `$HOME` and `$SCRATCH`.
+
+`$HOME` is a GPFS filesystem and your quota is set at 10G.
+
+`$SCRATCH` is the high-performance filesystem (Lustre) on Daint. There is no
+size quota there, but you are allowed up to 1M i-nodes (file and directory
+entries). The storage there is volatile and files will be automatically deleted
+if not accessed within a month. It is advised to run your experiments and tests
+from `$SCRATCH`. More information for the filesystems can be found
+[here](https://user.cscs.ch/storage/file_systems/).
+
+CSCS uses the `module` command to change your programming environment. If you
+issue the command `module list` you will see your currently loaded modules. If
+you issue the command `module avail` you see all of the available modules that
+you can load. If you want to load a module then issue the command `module load
+<modulename>`.
+
+CSCS provides a specially built HPC software stack optimized for Daint. To make
+available this software stack, you should first do the following:
+
+```
+module load daint-gpu
+```
+
+If your code has external dependencies, please check if there is a module that
+provides it (either from Cray or from CSCS).
+
+For a simple description of what a module provides use `module help <modulename>`.
+
+## Compilation Environment
+
+In order to compile codes you will need to select a programming environment for
+a specific compiler. Available compilers on Daint are the Cray compiler, Intel,
+GNU and PGI. These are loaded using the module names as shown in the following
+table.
+
+* Cray: `PrgEnv-cray`
+* PGI: `PrgEnv-pgi`
+* Intel: `PrgEnv-intel`
+* GNU: `PrgEnv-gnu`
+
+For OpenACC programming we suggest using the PGI compiler.
+The Cray CCE supports only up to OpenACC 2.0 and for Fortran only.
+The GCC compiler that is provided does not have support for OpenACC.
+If you want to use OpenMP 4.5 for accelerators, you should consider using the Cray compiler.
+
+If you are working with the PGI compiler, one would first have to change the
+environment:
+
+```
+module switch PrgEnv-cray PrgEnv-pgi
+```
+
+Finally, code will only be compiled for GPUs if the following module is loaded:
+
+```
+module load craype-accel-nvidia60
+```
+
+The compiler programming environments on the Cray XC40/50 provides convenient
+wrappers that you can use for compilation, and these wrappers ensure that any
+libraries and header files that you have loaded through the module command are
+included or linked automatically.
+
+The wrapper command for Fortran codes is `ftn`. The wrapper command for C++
+codes is `CC`. The wrapper command for C codes is `cc
+`
+You just need to use these wrappers and they will take care of adding the
+include paths and linking the libraries. You may need to load additional
+modules, and then the wrappers will again take care of adding the correct
+paths.
+
+> NOTE: If you are compiling an MPI code, the use of wrappers is mandatory; there is no `mpicc` and the likes.
+
+You will just need to compile an executable from a single source file as in
+this example for a Fortran code:
+
+```
+ftn -O2 mpiexercise1.f90 -o myexe1
+```
+
+As mentioned, for GPU compilation and execution you need to the load the
+following module:
+
+```
+module load craype-accel-nvidia60
+```
+
+## Running your code
+In order to run your code you will need to get an allocation of processors from
+the batch system. The mentors will help you generate batch submission scripts.
+For basic development an interactive session can be started on the
+login nodes of Piz Daint using ``salloc``.
+
+When you have been granted a set of processors, you then use the `srun` command
+to launch jobs on the compute nodes, and the flags that you pass to `srun`
+differ depending upon whether you are running MPI or OpenMP parallel
+applications.
+
+When you have finished your practical you should exit the `salloc` session by
+typing `exit` so that your processors are returned back to the pool.
+
+Before the hackathon, you will have to compete with other jobs running on the
+system in the normal queue:
+
+```
+salloc -Cgpu -N 1 --time=01:00:00
+```
+
+You can also use the ``debug`` queue for quicker response times, but your jobs
+must be limited to a single node only and have a time limit of 30 minutes.
+
+```
+salloc -Cgpu -N 1 --partition=debug
+```
+
+
+### Launching MPI jobs
+
+During the hackathon we will have a special reservation `eurohack` on the
+machine which is only available to the the `hckXX` accounts. For development you
+should use only few processors, depending on your needs. The following command
+will assign you 4 processors for up to 1 hour:
+
+```
+salloc -Cgpu --reservation=eurohack -N 4 --time=01:00:00
+```
+
+If you have a CSCS account, we encourage you to use it to avoid losing
+potentially valuable work at the end of EuroHack19.
+
+You will then have your prompt returned after a message such as the following:
+
+```
+salloc: Granted job allocation XXXX
+```
+
+You are now able to launch your MPI jobs on the compute nodes.
+
+For MPI jobs that are to be launched on the compute nodes you need to use the
+`-n` flag to specify how many processes you wish to launch. For example, to
+launch 4 processes of the `myexe1` executable you would issue the following
+command:
+
+```
+srun -n 4 ./myexe1
+```
+
+### Running MPI/OpenMP hybrid jobs
+
+``srun`` offers the flexibility to run multi-threaded distributed jobs, e.g., using
+both MPI and OpenMP. A common configuration (but by no means always the most
+efficient one!) is to run one MPI process per node, and 8 threads on the 12
+cores of the Intel Haswell socket. E.g., for 4 processes each with 12 threads,
+you would use:
+
+```
+salloc -Cgpu --reservation=eurohack --nodes=4 --time=01:00:00
+```
+
+and you will then be given back your prompt.
+
+To launch 12 threads of an OpenMP job you need to specify the number of threads
+using the `OMP_NUM_THREADS` variable and then you need to tell `srun` that you
+want 4 processes using the `- n` flag with 12 threads using the `-d` flag as
+follows:
+
+```bash
+export OMP_NUM_THREADS=12
+
+srun -n 4 -c 12 ./ompexe1
+```
+
+### Multiple MPI tasks sharing the GPU
+
+If you have multiple MPI ranks running on the same node and you want them to share the GPU, make sure to export the following variable in your run script:
+
+```bash
+export CRAY_CUDA_MPS=1
+```
+
+### Using GPU Direct
+
+Cray's MPICH implementation supports GPU Direct, which eliminates the need to
+copy the data of the GPU before sending it over. You can pass GPU pointers
+directly to the MPI calls. To achieve that, you need to set the following
+variable in your run script:
+
+```bash
+export MPICH_RDMA_ENABLED_CUDA=1
+```
+
+# Further resources
+
+- It is strongly advisable to have a look at our [User Portal](https://user.cscs.ch/),
+which has more details and up to date information on how to "use" Piz Daint.
