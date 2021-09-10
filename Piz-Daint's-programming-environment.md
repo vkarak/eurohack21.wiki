@@ -1,4 +1,4 @@
-# Programming Environment for EuroHack20
+# Programming Environment for EuroHack21
 
 To get your account, please contact Vasileios Karakasis either through e-mail or
 on Slack.
@@ -79,7 +79,7 @@ The Cray CCE supports only up to OpenACC 2.0 and for Fortran only.
 The GCC compiler that is provided does not have support for OpenACC.
 If you want to use OpenMP 4.5 for accelerators, you should consider using the Cray compiler.
 
-If you are working with the PGI compiler, one would first have to change the
+To work with the PGI compiler, one would first have to change the default
 environment:
 
 ```
@@ -98,8 +98,7 @@ libraries and header files that you have loaded through the module command are
 included or linked automatically.
 
 The wrapper command for Fortran codes is `ftn`. The wrapper command for C++
-codes is `CC`. The wrapper command for C codes is `cc
-`
+codes is `CC`. The wrapper command for C codes is `cc`.
 You just need to use these wrappers and they will take care of adding the
 include paths and linking the libraries. You may need to load additional
 modules, and then the wrappers will again take care of adding the correct
@@ -162,7 +161,7 @@ salloc -Cgpu --reservation=eurohack -N 4 --time=01:00:00
 ```
 
 If you have a CSCS account, we encourage you to use it to avoid losing
-potentially valuable work at the end of EuroHack19.
+potentially valuable work at the end of EuroHack.
 
 You will then have your prompt returned after a message such as the following:
 
@@ -197,7 +196,7 @@ and you will then be given back your prompt.
 
 To launch 12 threads of an OpenMP job you need to specify the number of threads
 using the `OMP_NUM_THREADS` variable and then you need to tell `srun` that you
-want 4 processes using the `- n` flag with 12 threads using the `-d` flag as
+want 4 processes using the `-n` flag with 12 threads using the `-c` flag as
 follows:
 
 ```bash
@@ -229,3 +228,5 @@ export MPICH_RDMA_ENABLED_CUDA=1
 
 - It is strongly advisable to have a look at our [User Portal](https://user.cscs.ch/),
 which has more details and up to date information on how to "use" Piz Daint.
+You can also interact with us directly via the `#cluster_support_pizdaint`
+channel in the EuroHack21 Slack.
