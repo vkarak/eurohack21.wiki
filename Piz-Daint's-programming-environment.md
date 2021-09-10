@@ -18,6 +18,8 @@ follows:
 ssh -Y hckXX@ela.cscs.ch
 ```
 
+The password can be changed on Ela using the `kpasswd` command.
+
 ## Accessing CSCS systems - Piz Daint
 The machine that we will use is called Piz Daint. Piz Daint consists of the
 main supercomputer and a set of front-end nodes which you would typically
