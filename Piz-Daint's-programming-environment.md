@@ -1,7 +1,6 @@
 # Programming Environment for EuroHack21
 
-To get your account, please contact Vasileios Karakasis either through e-mail or
-on Slack.
+To get your password for the account, please contact Andreas Jocksch on Slack.
 
 ## Accessing CSCS systems - the front end node Ela
 If you already have an account on Piz Daint, you can use this throughout the
@@ -9,7 +8,7 @@ hackathon week.
 
 If you do not have an account, you will be given a temporary account with a
 username of the form `hckXX` (for some number `XX`) and a password. The account
-is valid until MM/DD, 2021.
+is valid until 4 October, 2021.
 
 In order to gain access to CSCS systems you need to first access our front-end
 machine Ela which is accessible as `ela.cscs.ch`. Access Ela by means of ssh as
@@ -153,8 +152,8 @@ salloc -Cgpu -N 1 --partition=debug
 
 During the hackathon we will have a special reservation `eurohack` on the
 machine which is only available to the the `hckXX` accounts. For development you
-should use only few processors, depending on your needs. The following command
-will assign you 4 processors for up to 1 hour:
+should use only few nodes, depending on your needs. The following command
+will assign you 4 nodes for up to 1 hour:
 
 ```
 salloc -Cgpu --reservation=eurohack -N 4 --time=01:00:00
