@@ -65,11 +65,9 @@ scp, where you should open them with the installed client:
   and [NVVP](https://developer.nvidia.com/nvidia-visual-profiler) are NVIDIA®
   previous generation profiler and gui. nvprof collects performance data from
   GPUs and NVVP is the graphical visual interface to nvprof.
-
----
-NVVP and nvprof will be deprecated in a future CUDA release. It is recommended
-to use next-generation tools like NVIDIA `Nsight Systems`.
----
+* Please notice that NVVP and nvprof will be deprecated in a future CUDA
+  release. It is recommended to use next-generation tools like NVIDIA `Nsight
+  Systems`.
 
 To use _nvprof_ on Piz Daint with PrgEnv-gnu, load the following modulefiles:
 
