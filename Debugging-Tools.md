@@ -196,21 +196,14 @@ module load ddt/21.0.3-linux-x86_64
     Version: 21.0.3
 ```
 
-After connecting to Piz Daint with the DDT client, launch your debugging
-session with:
+To improve your debugging experience, we recommend to download and install the
+[DDT client](https://developer.arm.com/tools-and-software/server-and-hpc/downloads/arm-forge)
+on your laptop. Follow the [instructions](https://user.cscs.ch/computing/analysis/ddt/) to setup the
+client.  After connecting to Piz Daint with the DDT client, launch your debugging session with:
 
 ```
 ddt --connect srun -Cgpu -n20 -N20 -t10 ./mpi+omp+cuda -s 1 -n 136
 ```
-
-To improve your debugging experience, we recommend to download and install the
-[DDT client](https://developer.arm.com/tools-and-software/server-and-hpc/downloads/arm-forge)
-on your laptop.
-
-
-Have a look at our documentation: 
-
-* [user.cscs.ch/computing/analysis/ddt/](https://user.cscs.ch/computing/analysis/ddt/)
 
 </p>
 </details>
