@@ -74,6 +74,7 @@ table.
 * PGI: `PrgEnv-pgi`
 * Intel: `PrgEnv-intel`
 * GNU: `PrgEnv-gnu`
+* NVIDIA: `PrgEnv-nvidia`
 
 For OpenACC programming we suggest using the PGI compiler.
 The Cray CCE supports only up to OpenACC 2.0 and for Fortran only.
@@ -119,6 +120,18 @@ following module:
 
 ```
 module load craype-accel-nvidia60
+```
+
+### PrgEnv-pgi vs. PrgEnv-nvidia
+
+The `PrgEnv-nvidia` provides the NVIDIA HPC SDK, whereas the `PrgEnv-pgi`
+provides just the former PGI compiler. To use the NVIDIA HPC SDK you need to
+load a later than the default Cray Development Toolkit (CDT):
+
+```
+module load cdt/21.05
+module switch PrgEnv-cray PrgEnv-nvidia
+CC -V
 ```
 
 ## Running your code
