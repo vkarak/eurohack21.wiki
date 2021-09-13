@@ -134,6 +134,17 @@ module switch PrgEnv-cray PrgEnv-nvidia
 CC -V
 ```
 
+### Building your code with EasyBuild or Spack
+
+It is possible to use either [EasyBuild](https://easybuild.io/) or
+[Spack](https://spack.io/) to build your code and its dependencies. CSCS
+provides special installations of EasyBuild and Spack configured for Piz Daint.
+You can follow the instructions on how to use them in the following locations:
+
+- https://user.cscs.ch/computing/compilation/easybuild/
+- https://user.cscs.ch/computing/compilation/spack/
+
+
 ## Running your code
 In order to run your code you will need to get an allocation of processors from
 the batch system. The mentors will help you generate batch submission scripts.
