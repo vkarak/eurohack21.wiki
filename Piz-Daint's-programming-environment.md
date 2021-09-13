@@ -163,14 +163,14 @@ Before the hackathon, you will have to compete with other jobs running on the
 system in the normal queue:
 
 ```
-salloc -Cgpu -N 1 --time=01:00:00
+salloc -Ahck -Cgpu -N 1 --time=01:00:00
 ```
 
 You can also use the ``debug`` queue for quicker response times, but your jobs
 must be limited to a single node only and have a time limit of 30 minutes.
 
 ```
-salloc -Cgpu -N 1 --partition=debug
+salloc -Ahck -Cgpu -N 1 --partition=debug
 ```
 
 
@@ -182,7 +182,7 @@ should use only few nodes, depending on your needs. The following command
 will assign you 4 nodes for up to 1 hour:
 
 ```
-salloc -Cgpu --reservation=eurohack -N 4 --time=01:00:00
+salloc -Ahck -Cgpu --reservation=eurohack -N 4 --time=01:00:00
 ```
 
 If you have a CSCS account, we encourage you to use it to avoid losing
@@ -214,7 +214,7 @@ cores of the Intel Haswell socket. E.g., for 4 processes each with 12 threads,
 you would use:
 
 ```
-salloc -Cgpu --reservation=eurohack --nodes=4 --time=01:00:00
+salloc -Ahck -Cgpu --reservation=eurohack --nodes=4 --time=01:00:00
 ```
 
 and you will then be given back your prompt.
