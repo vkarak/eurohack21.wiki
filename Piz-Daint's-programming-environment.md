@@ -157,9 +157,9 @@ Currently Loaded Modulefiles:
  10) pmi/5.0.17(default)                      21) cdt-cuda/21.05       <-------
  11) dmapp/7.1.1-7.0.2.1_2.98__g38cf134.ari
 ```
-and the compiler versions will be:
+and the compilers version will be:
 
-|PrgEnv-nvidia|nvidia/21.3|
+|Piz Daint|PrgEnv-nvidia<br>nvidia/21.3|
 |---|---|
 |CC --version|nvc++ 21.3-0|
 |cc --version|nvc 21.3-0|
