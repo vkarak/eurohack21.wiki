@@ -9,8 +9,9 @@ available on Piz Daint. Feel free to contact us on `#profiler_questions` or
 
 * Nsight™ [Systems](https://developer.nvidia.com/nsight-systems) is NVIDIA®
   system-wide performance analysis tool. It is installed on Piz Daint.
-* Nsight™ [Compute](https://developer.nvidia.com/nsight-compute) is not
-  supported on Piz Daint P100 gpus but it is supported on Raplab with V100 gpus.
+* Nsight™ [Compute](https://developer.nvidia.com/nsight-compute) is
+  [not supported](https://docs.nvidia.com/cuda/profiler-users-guide/index.html#migrating-to-nsight-tools)
+  on Piz Daint P100 gpus but it is supported on Raplab with V100 gpus.
 
 To use the latest version of _Nsight Systems_ on Piz Daint with PrgEnv-gnu,
 load the following modulefiles:

@@ -126,13 +126,45 @@ module load craype-accel-nvidia60
 
 The `PrgEnv-nvidia` provides the NVIDIA HPC SDK, whereas the `PrgEnv-pgi`
 provides just the former PGI compiler. To use the NVIDIA HPC SDK you need to
-load a later than the default Cray Development Toolkit (CDT):
+load a later than the default Cray Development Toolkit (cdt/21.05):
 
 ```
-module load cdt/21.05
 module switch PrgEnv-cray PrgEnv-nvidia
-CC -V
+module load cdt/21.05
+export CPATH=`echo $CPATH |sed 's@$CRAY_NVIDIA_PREFIX/compilers/include@@'`
+export CPATH=$CRAY_NVIDIA_PREFIX/cuda/11.2/targets/x86_64-linux/include:$CPATH
 ```
+
+The last 2 lines are amending the CPATH variable. This is mandatory for
+building c/c++ codes with PrgEnv-nvidia, if not the compilation will fail with:
+```
+"/usr/include/c++/7/bits/atomic_base.h", line 210: error: identifier
+"__GCC_ATOMIC_TEST_AND_SET_TRUEVAL" is undefined
+```
+
+The list of loaded modulefiles will be:
+```
+Currently Loaded Modulefiles:
+  1) modules/3.2.11.4(default)                12) gni-headers/5.0.12.0-7.0.2.1_2.34__g3b1768f.ari
+  2) craype-network-aries                     13) xpmem/2.2.20-7.0.2.1_2.72__g87eb960.ari
+  3) nvidia/21.3(default)       <-------      14) job/2.2.4-7.0.2.1_2.86__g36b56f4.ari
+  4) craype/2.7.7(default)                    15) dvs/2.12_2.2.177-7.0.2.1_13.5__g0b75e43d
+  5) cray-mpich/7.7.17(default) <-------      16) alps/6.6.59-7.0.2.1_3.85__g872a8d62.ari
+  6) slurm/20.11.7-7                          17) rca/2.2.20-7.0.2.1_2.93__g8e3fb5b.ari
+  7) craype-haswell                           18) atp/3.11.7(default)
+  8) udreg/2.3.2-7.0.2.1_2.52__g8175d3d.ari   19) perftools-base/21.05.0(default)
+  9) ugni/6.0.14.0-7.0.2.1_3.77__ge78e5b0.ari 20) PrgEnv-nvidia/6.0.10 <-------
+ 10) pmi/5.0.17(default)                      21) cdt-cuda/21.05       <-------
+ 11) dmapp/7.1.1-7.0.2.1_2.98__g38cf134.ari
+```
+and the compiler versions will be:
+
+|PrgEnv-nvidia|nvidia/21.3|
+|---|---|
+|CC --version|nvc++ 21.3-0|
+|cc --version|nvc 21.3-0|
+|ftn --version|nvfortran 21.3-0|
+|nvcc --version|nvcc cuda/11.2.142|
 
 ### Building your code with EasyBuild or Spack
 
