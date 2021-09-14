@@ -208,14 +208,17 @@ salloc -Ahck -Cgpu -N 1 --partition=debug
 
 ### Launching MPI jobs
 
-During the hackathon we will have a special reservation `eurohack` on the
+During the hackathon we will have a special reservation `eurohack21` on the
 machine which is only available to the the `hckXX` accounts. For development you
 should use only few nodes, depending on your needs. The following command
 will assign you 4 nodes for up to 1 hour:
 
 ```
-salloc -Ahck -Cgpu --reservation=eurohack -N 4 --time=01:00:00
+salloc -Ahck -Cgpu --reservation=eurohack21 -N 4 --time=01:00:00
 ```
+
+The reservation is valid for the duration of the hackathon starting from
+September 20 @ 9am to September 29 @ 6pm.
 
 If you have a CSCS account, we encourage you to use it to avoid losing
 potentially valuable work at the end of EuroHack.
@@ -246,7 +249,7 @@ cores of the Intel Haswell socket. E.g., for 4 processes each with 12 threads,
 you would use:
 
 ```
-salloc -Ahck -Cgpu --reservation=eurohack --nodes=4 --time=01:00:00
+salloc -Ahck -Cgpu --reservation=eurohack21 --nodes=4 --time=01:00:00
 ```
 
 and you will then be given back your prompt.
