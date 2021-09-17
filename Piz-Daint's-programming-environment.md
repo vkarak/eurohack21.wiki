@@ -131,7 +131,7 @@ load a later than the default Cray Development Toolkit (cdt/21.05):
 ```
 module switch PrgEnv-cray PrgEnv-nvidia
 module load cdt/21.05
-export CPATH=`echo $CPATH |sed 's@$CRAY_NVIDIA_PREFIX/compilers/include@@'`
+export CPATH=`echo $CPATH |sed "s@$CRAY_NVIDIA_PREFIX/compilers/include@@"`
 export CPATH=$CRAY_NVIDIA_PREFIX/cuda/11.2/targets/x86_64-linux/include:$CPATH
 ```
 
