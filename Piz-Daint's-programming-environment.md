@@ -166,6 +166,27 @@ and the compilers version will be:
 |ftn --version|nvfortran 21.3-0|
 |nvcc --version|nvcc cuda/11.2.142|
 
+We also provide nvidia/21.7 on Piz Daint but please note that this version is
+not officially supported. You need to load additional modulefiles:
+
+```
+module switch PrgEnv-cray PrgEnv-nvidia
+module load cdt-cuda/21.05
+module use /apps/daint/UES/eurohack/modules/all
+module swap nvidia/21.3   nvidia/21.7
+# no need to update the CPATH variable with nvidia/21.7
+```
+
+The compilers version will be:
+
+|Piz Daint|PrgEnv-nvidia<br>nvidia/21.7|
+|---|---|
+|CC --version|nvc++ 21.7-0|
+|cc --version|nvc 21.7-0|
+|ftn --version|nvfortran 21.7-0|
+|nvcc --version|nvcc cuda/11.4.48|
+
+
 ### Building your code with EasyBuild or Spack
 
 It is possible to use either [EasyBuild](https://easybuild.io/) or
