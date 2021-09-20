@@ -8,8 +8,9 @@ Here is the program of the hackathon week:
 
 | Time slot       |                                                                                     |
 |-----------------|-------------------------------------------------------------------------------------|
-| **09:00-12:00** | Introductions, online tools overview, server instructions, team intro presentations |
-| **12:00-17:00** | Team activity                                                                       |
+| **09:00-10:15** | Introductions, online tools overview, server instructions, team intro presentations |
+| **10:15-11:30** | Social hour                                                                         |
+| **11:30-17:00** | Team activity                                                                       |
 
 ## Tuesday, Sep. 21 - Friday, Sep. 26
 
