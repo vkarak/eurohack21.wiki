@@ -135,6 +135,13 @@ export CPATH=`echo $CPATH |sed "s@$CRAY_NVIDIA_PREFIX/compilers/include@@"`
 export CPATH=$CRAY_NVIDIA_PREFIX/cuda/11.2/targets/x86_64-linux/include:$CPATH
 ```
 
+#### nvidia/21.3
+
+```
+export CPATH=`echo $CPATH |sed "s@$CRAY_NVIDIA_PREFIX/compilers/include@@"`
+export CPATH=$CRAY_NVIDIA_PREFIX/cuda/11.2/targets/x86_64-linux/include:$CPATH
+```
+
 The last 2 lines are amending the CPATH variable. This is mandatory for
 building c/c++ codes with PrgEnv-nvidia, if not the compilation will fail with:
 ```
@@ -166,6 +173,8 @@ and the compilers version will be:
 |ftn --version|nvfortran 21.3-0|
 |nvcc --version|nvcc cuda/11.2.142|
 
+#### nvidia/21.7
+
 We also provide nvidia/21.7 on Piz Daint but please note that this version is
 not officially supported. You need to load additional modulefiles:
 
@@ -185,6 +194,28 @@ The compilers version will be:
 |cc --version|nvc 21.7-0|
 |ftn --version|nvfortran 21.7-0|
 |nvcc --version|nvcc cuda/11.4.48|
+
+#### nvidia/21.9
+
+We also provide nvidia/21.9 on Piz Daint but please note that this version is
+not officially supported. You need to load additional modulefiles:
+
+```
+module switch PrgEnv-cray PrgEnv-nvidia
+module load cdt-cuda/21.05
+module use /apps/daint/UES/eurohack/modules/all
+module swap nvidia/21.3   nvidia/21.9
+# no need to update the CPATH variable with nvidia/21.9
+```
+
+The compilers version will be:
+
+|Piz Daint|PrgEnv-nvidia<br>nvidia/21.9|
+|---|---|
+|CC --version|nvc++ 21.9-0|
+|cc --version|nvc 21.9-0|
+|ftn --version|nvfortran 21.9-0|
+|nvcc --version|nvcc cuda/11.4.100|
 
 
 ### Building your code with EasyBuild or Spack
