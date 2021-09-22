@@ -54,6 +54,18 @@ scp, where you should open them with the installed client:
 
 ![nsys on Piz Daint](img/nsys.png)
 
+Nsight™ Systems version 2021.4 is also available:
+
+```
+module use /apps/daint/UES/eurohack/modules/all
+module load nsys/2021-4
+
+which nsys
+# /apps/daint/UES/eurohack/software/nvidia-nsight-systems/2021-4/bin/nsys
+nsys --version
+# NVIDIA Nsight Systems version 2021.4.1.73-08591f7
+```
+
 </p>
 </details>
 
