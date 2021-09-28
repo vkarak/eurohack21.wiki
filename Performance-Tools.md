@@ -108,18 +108,18 @@ which nvprof
 This section shows hardware differences between Piz Daint and Raplab, to be
 considered when doing performance analysis.
 
-| |Piz Daint|Raplab|
-|---|---|---|
-|Device|P100-PCIE-16GB<br>(daint-gpu)|V100-SXM2-16GB|
-|NVRM version|460.32|450.51|
-|CUDA Driver Version|11.x|11.x|
-|CUDA Capability|6.0<br>sm_60|7.0<br>sm_70|
-|Multiprocessors<br>/gpu|56|80|
-|CUDA Cores<br>/multiprocessor|64|64|
-|GPU Max Clock rate|1.33 GHz|1.53 GHz|
-|FP64 peak performance<br>/gpu|4761 Gflop/s|7833 Gflop/s|
-|gpu/compute node|1|8|
-|compute nodes|reservation=60<br>(total>5000)|10|
+| |Piz Daint|Raplab|A100|
+|---|---|---|---|
+|Device|P100-PCIE-16GB<br>(daint-gpu)|V100-SXM2-16GB|A100|
+|NVRM version|460.32|450.51|-|
+|CUDA Driver Version|11.x|11.x|-|
+|CUDA Capability|6.0<br>sm_60|7.0<br>sm_70|8.0<br>sm_80|
+|Multiprocessors<br>/gpu|56|80|108|
+|CUDA Cores<br>/multiprocessor|64|64|64|
+|GPU Max Clock rate|1.33 GHz|1.53 GHz|1.41 GHz|
+|FP64 peak performance<br>/gpu|4761 Gflop/s|7833 Gflop/s|9746 Gflop/s|
+|gpu/compute node|1|8|-|
+|compute nodes|reservation=60<br>(total>5000)|10|-|
 
 </p>
 </details>
