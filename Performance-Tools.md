@@ -121,5 +121,7 @@ considered when doing performance analysis.
 |gpu/compute node|1|8|-|
 |compute nodes|reservation=60<br>(total>5000)|10|-|
 
+* https://pbs.twimg.com/media/FPsY7usXsAElbTq?format=png&name=small
+
 </p>
 </details>
